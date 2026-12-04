@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Game result{% endblock %}
+{% block content %}
+<section class="result-wrap">
+  <div class="result-orbit orbit-one"></div><div class="result-orbit orbit-two"></div>
+  <div class="result-content">
+    <div class="result-icon">{% if game.status == 'won' %}🏆{% else %}💡{% endif %}</div>
+    <div class="eyebrow centered"><span class="eyebrow-line"></span> GAME COMPLETE <span class="eyebrow-line"></span></div>
+    {% if game.status == 'won' %}
+      <h1 class="result-title">YOU CRACKED<br><span>THE CODE.</span></h1>
+      <p class="result-copy">Every level cleared. Every word solved. Brilliant work!</p>
+    {% else %}
+      <h1 class="result-title">NICE<br><span>TRY.</span></h1>
+      <p class="result-copy">You ran out of lives in the {{ game.level_name }} level. Give it another shot!</p>
+    {% endif %}
+    <div class="final-score"><span>FINAL SCORE</span><strong>{{ game.score }}<small> / 30 PTS</small></strong><div class="score-bar"><span style="width: {{ (game.score / 30 * 100)|int }}%"></span></div></div>
+    <div class="result-details"><div><strong>{{ game.completed_levels }}/3</strong><span>LEVELS CLEARED</span></div><div><strong>{{ game.category }}</strong><span>YOUR CATEGORY</span></div></div>
+    <a class="button button-primary result-button" href="{{ url_for('new_game') }}">PLAY AGAIN <span>↻</span></a>
+    <a class="text-link" href="{{ url_for('index') }}">BACK TO HOME</a>
+  </div>
+</section>
+{% endblock %}

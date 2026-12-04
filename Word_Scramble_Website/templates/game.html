@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ game.level_name }} level{% endblock %}
+{% block content %}
+<section class="game-layout">
+  <div class="game-main">
+    <a class="back-link" href="{{ url_for('new_game') }}">← EXIT TO HOME</a>
+    <div class="game-heading-row">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> {{ category_icon }} {{ game.category|upper }} CHALLENGE</div>
+        <h1 class="game-title">Crack the<br><span>scramble.</span></h1>
+      </div>
+      <div class="level-stamp"><span>LEVEL</span><strong>0{{ level_number }}</strong><small>{{ game.level_name|upper }}</small></div>
+    </div>
+
+    <div class="progress-track" aria-label="Level {{ level_number }} of 3">
+      {% for item in levels %}<span class="progress-segment {% if loop.index <= level_number %}active{% endif %}"></span>{% endfor %}
+    </div>
+
+    <div class="scramble-card">
+      <div class="scramble-card-top"><span>UNSCRAMBLE THIS WORD</span><span class="tiny-tag">{{ game.level_name|upper }} MODE</span></div>
+      <div class="letter-row" aria-label="Scrambled letters">
+        {% for letter in game.scrambled %}<span class="letter-tile" style="--tile-index: {{ loop.index0 }}">{{ letter }}</span>{% endfor %}
+      </div>
+      <p class="scramble-hint">Rearrange the letters to discover the word.</p>
+      <form method="post" action="{{ url_for('game') }}" class="answer-form" autocomplete="off">
+        <label class="visually-hidden" for="guess">Your answer</label>
+        <input id="guess" name="guess" type="text" placeholder="TYPE YOUR ANSWER..." maxlength="30" required autofocus>
+        <button class="button button-primary" type="submit">CHECK <span>→</span></button>
+      </form>
+      <div class="case-note">SPELLING COUNTS · ANSWERS ARE NOT CASE-SENSITIVE</div>
+    </div>
+  </div>
+
+  <aside class="game-sidebar">
+    <div class="metric-card score-card"><span class="metric-label">YOUR SCORE</span><strong>{{ game.score }}<small>PTS</small></strong><span class="metric-caption">+10 points per level</span></div>
+    <div class="metric-card lives-card"><span class="metric-label">LIVES REMAINING</span><div class="hearts" aria-label="{{ game.lives }} lives remaining">{% for i in range(3) %}<span class="heart {% if i >= game.lives %}heart-lost{% endif %}">♥</span>{% endfor %}</div><span class="metric-caption">Three chances in this level</span></div>
+    <div class="level-list-card"><span class="metric-label">YOUR JOURNEY</span>
+      {% for level in levels %}
+      <div class="level-row {% if loop.index0 == game.level_index %}level-current{% elif loop.index0 < game.level_index %}level-done{% endif %}">
+        <span class="level-check">{% if loop.index0 < game.level_index %}✓{% else %}0{{ loop.index }}{% endif %}</span>
+        <span>{{ level }}</span>
+        {% if loop.index0 == game.level_index %}<span class="level-now">PLAYING</span>{% elif loop.index0 < game.level_index %}<span class="level-now">DONE</span>{% else %}<span class="level-lock">LOCKED</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="tip-card"><span class="tip-icon">✦</span><div><strong>QUICK TIP</strong><p>Say the letters out loud or try grouping familiar letter combinations.</p></div></div>
+  </aside>
+</section>
+{% endblock %}

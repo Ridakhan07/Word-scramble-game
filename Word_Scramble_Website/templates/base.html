@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>{% block title %}Word Scramble{% endblock %} | Word Scramble</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Word Scramble home">
+      <span class="brand-mark">W</span>
+      <span>WORD<span class="brand-accent">SCRAMBLE</span></span>
+    </a>
+    <span class="header-tag"><span class="status-dot"></span> BRAIN GAME / PYTHON</span>
+  </header>
+
+  <main class="page-shell">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" aria-live="polite">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <span>THINK FAST. FIND THE WORD.</span>
+    <span>MADE WITH PYTHON <span class="footer-heart">♥</span></span>
+  </footer>
+</body>
+</html>

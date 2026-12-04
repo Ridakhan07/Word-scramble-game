@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="not-found"><span class="eyebrow">404 / WRONG TURN</span><h1>THIS PAGE<br><span>IS SCRAMBLED.</span></h1><p>That page could not be found.</p><a class="button button-primary" href="{{ url_for('index') }}">BACK TO HOME →</a></section>
+{% endblock %}
